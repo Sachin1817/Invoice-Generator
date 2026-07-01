@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ledger-paper text-ledger-ink font-sans antialiased;
+    background-color: #FAF7EF;
+    color: #21281F;
+  }
+
+  /* Custom keyboard focus states */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ledger-teal ring-offset-2 ring-offset-ledger-paper;
+  }
+}
+
+@layer utilities {
+  /* Ruled hairline double border style for totals */
+  .ledger-double-border {
+    border-bottom: 3px double #DAD3BF;
+  }
+  
+  /* Ruled single hairline */
+  .ledger-single-border {
+    border-bottom: 1px solid #DAD3BF;
+  }
+
+  /* Status stamp font & rotation utility */
+  .status-stamp {
+    font-family: 'Lora', 'Fraunces', Georgia, serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print CSS */
+@media print {
+  /* Hide sidebar, buttons, and other interactive chrome */
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background-color: #ffffff !important;
+    color: #21281F !important;
+  }
+
+  .print-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    background-color: #ffffff !important;
+  }
+}
